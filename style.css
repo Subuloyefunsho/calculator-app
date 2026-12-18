@@ -1,0 +1,77 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+body{
+    display: flex;
+    justify-content: center;
+    padding-top: 20vh;
+}
+button{
+    padding: 3px 8px;
+    border: 1px solid grey;
+    border-radius: 3px;
+}
+.CalculatorCover{
+    width: 20vw;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 7px;
+    padding: 20px;
+    border: 1px solid black;
+    border-radius: 8px;
+    
+}
+
+form{
+    width: 100%;
+    margin-bottom: 8px;
+}
+form input{
+    width: 100%;
+    height: 7vh;
+    border: 1px solid grey;
+    border-radius: 4px;
+    padding: 8px;
+}
+
+.operandsBtn{
+    display: flex;
+    gap: 5px;
+    width: 100%;
+}
+.operands{
+    flex: 1;
+}
+
+.numberBtn{
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.number{
+    flex: 1 1 calc((100% - 15px) / 3)
+}
+
+.equal-clear{
+    display: flex;
+    gap: 5px;
+    width: 100%;
+}
+.equal-clear button{
+    flex: 1;
+}
+
+button.equalTo{
+    border-color: green;
+    background-color: green;
+}
+
+button.clearBtn{
+    border-color: red;
+    background-color: red;
+}
