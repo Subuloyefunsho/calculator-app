@@ -11,6 +11,7 @@ let operand = "";
 let lastOperand = ""; // variable to store the last operand used
 let lastNumber = ""; // variable to store the second Number
 let equalBtnCount = 0;
+let float = 0
 
 
 // update the variables
@@ -24,13 +25,17 @@ function calculate() {
             const value = item.getAttribute('data-text') // value of each button
 
             // update firstNumber, secondNumber and operand variable based on click action
-            if (item.classList.contains('number')) {
+            if (item.classList.contains('number') || item.classList.contains('.')) {
                 equalBtnCount = 0;
                 if (operand === "") {
+                    if(value === "." && firstNumber.includes(".")) return;
+                    if(value === "." && firstNumber === "") firstNumber += "0";
                     firstNumber += value;
                     screen.value = firstNumber;
                 } 
                 if(operand !== "") {
+                    if(value === "." && secondNumber.includes(".")) return;
+                    if(value === "." && secondNumber === "") secondNumber += "0";
                     secondNumber += value;
                     screen.value = secondNumber;
                 }
@@ -94,7 +99,7 @@ equalBtn.addEventListener('click', () =>{
         lastNumber = secondNumber;
         lastOperand = operand;
         if(operand === "/" && num2 === 0){
-            screen.value = errorMessage()
+            screen.value = errorMessage();
         }else{
             operate(num1, operand, num2);
         }
