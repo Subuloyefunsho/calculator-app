@@ -6,6 +6,9 @@ const equalBtn = document.querySelector('.equalTo');
 const clearKey = document.querySelector('.clearBtn');
 const back = document.querySelector('.backBtn')
 
+window.addEventListener('load', () => screen.focus());
+screen.addEventListener('keydown', (e) => e.preventDefault());
+
 let firstNumber = "";
 let secondNumber = "";
 let operand = "";
@@ -139,3 +142,29 @@ function removeLast() {
     });
 };
 removeLast();
+
+// Keyboard support
+document.addEventListener('keydown', (e) => {
+    let key = e.key;
+
+    if (key === "x" || key === "X") key = "*"; // let "x" work as multiply
+
+    // Numbers, decimal point and operators: click the matching button
+    if (/^[0-9.+\-*/]$/.test(key)) {
+        const btn = document.querySelector(`.calculatorBtn[data-text="${key}"]`);
+        if (btn) {
+            e.preventDefault(); // stops "/" from opening Firefox's quick find
+            btn.click();
+        }
+        return;
+    }
+
+    if (key === "Enter" || key === "=") {
+        e.preventDefault(); // stops Enter from also clicking whichever button has focus
+        equalBtn.click();
+    } else if (key === "Backspace") {
+        back.click();
+    } else if (key === "Escape" || key === "Delete") {
+        clearKey.click();
+    }
+});
